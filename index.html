@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ambon Music Intelligence</title>
+<meta name="description" content="Katalog digital dan dashboard data lagu daerah Ambon.">
+<meta property="og:title" content="Ambon Music Intelligence"><meta property="og:description" content="Dari Data ke Budaya: Mendigitalisasi Suara Ambon">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎵%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head><body><div class="w">
+<h1>🎵 Ambon Music Intelligence</h1>
+<p class="sub">Dari Data ke Budaya: Mendigitalisasi Suara Ambon</p>
+<span id="src" class="bd">Memuat data...</span>
+<div class="k" id="kpi"></div>
+<div class="g">
+<div class="c"><h2>📅 Lagu per tahun rilis</h2><div class="yr" id="yr"></div></div>
+<div class="c"><h2>🎤 Pencipta teratas</h2><div id="pen"></div></div>
+<div class="c"><h2>📡 Sumber pengumpulan</h2><div class="dn" id="sum"></div></div>
+</div>
+<div class="f">
+<input id="q" type="search" placeholder="Cari judul atau pencipta...">
+<select id="fp"></select><select id="fs"></select>
+<select id="so"><option value="id">Urut: ID</option><option value="thn">Urut: Tahun terbaru</option><option value="judul">Urut: Judul A-Z</option></select>
+</div>
+<div class="m" id="cnt"></div>
+<div class="s" id="list"></div>
+<p class="bad" id="qa"></p>
+<details><summary>🔄 Coba data lain (opsional)</summary>
+<p class="m">Data diambil otomatis dari Google Sheet. Untuk mencoba data lain, unggah CSV atau tempel isi sheet (termasuk baris judul kolom). Perubahan hanya berlaku di browser Anda pada sesi ini.</p>
+<input type="file" id="fl" accept=".csv,.tsv,.txt">
+<textarea id="ta" placeholder="Atau tempel isi sheet (termasuk baris judul kolom) di sini"></textarea>
+<button id="ap">Terapkan</button> <button class="o" id="rs">Muat ulang dari Google Sheet</button>
+<p class="m" id="msg"></p></details>
+<footer>Ambon Music Intelligence · Katalog digital musik Ambon · Pastikan izin/hak cipta sebelum membagikan arsip audio.</footer>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body></html>
