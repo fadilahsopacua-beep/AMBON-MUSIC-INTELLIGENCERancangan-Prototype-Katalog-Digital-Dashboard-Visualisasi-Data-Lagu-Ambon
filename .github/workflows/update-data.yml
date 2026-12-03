@@ -1,1 +1,26 @@
+name: Update snapshot data
 
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # tiap 6 jam
+  workflow_dispatch:         # bisa dijalankan manual dari tab Actions
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unduh CSV dari Google Sheet
+        run: |
+          curl -fsSL "https://docs.google.com/spreadsheets/d/1L7C97VXRPYolFVZQIf2NqClF3TBmAsmySTkpS9vh7JM/export?format=csv" -o data/lagu.tmp
+          # hanya timpa jika file valid (ada kolom Id_Lagu)
+          if head -1 data/lagu.tmp | grep -q "Id_Lagu"; then mv data/lagu.tmp data/lagu.csv; else rm -f data/lagu.tmp; fi
+      - name: Commit jika ada perubahan
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add data/lagu.csv
+          git diff --cached --quiet || (git commit -m "chore: update snapshot data" && git push)
